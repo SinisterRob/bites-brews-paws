@@ -955,19 +955,28 @@ button, select {
 }
 
 .series-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.series-list a {
   display: flex;
   align-items: baseline;
   gap: 0.65rem;
   padding: 0.6rem 0.15rem;
-  border-bottom: 1px solid var(--line);
+  text-decoration: none;
   font-size: 0.86rem;
   font-weight: 500;
   color: var(--text);
+  transition: color 0.15s ease;
 }
 
-.series-list li span {
+.series-list a span {
   font-family: var(--mono);
   font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.series-list a:hover {
   color: var(--accent);
 }
 
