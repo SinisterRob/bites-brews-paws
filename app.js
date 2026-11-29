@@ -192,7 +192,7 @@ const CATS = [
     tier: 'Elder',
     alignment: 'Cautious Good',
     bio: 'The lightest, sweetest old lady of the house. Former streetcat with an anxious streak—might throw a warning hiss at the newer roommates before gracefully backing down, then melt for belly rubs.',
-    photo: null,
+    photo: 'assets/img/margalo.jpg',
     accent: '#2e6f5e',
     stats: [
       { label: 'Sweetness', value: 10 },
@@ -211,7 +211,7 @@ const CATS = [
     tier: 'Younger Sibling',
     alignment: 'Chaotic Playful',
     bio: 'Resident rascal who rules the top of the cat tree. Loves roughhousing with fellow younger sibling Clio—and once you start petting him, you are not allowed to stop.',
-    photo: null,
+    photo: 'assets/img/simba.jpg',
     accent: '#b6721f',
     stats: [
       { label: 'High Ground', value: 10 },
@@ -230,7 +230,7 @@ const CATS = [
     tier: 'Younger Sibling',
     alignment: 'Chaotic Loyal',
     bio: 'A bundle of chaotic energy wrapped in Norwegian Forest Cat fluff. Spicy with strangers—scratching, biting, and hissing on sight—but fiercely loyal and cuddly at the right moment.',
-    photo: null,
+    photo: 'assets/img/clio.jpg',
     accent: '#2b5478',
     stats: [
       { label: 'Chaos', value: 10 },
@@ -569,9 +569,14 @@ function renderCats() {
 
   grid.querySelectorAll('[data-cat-photo]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cat = CATS.find((c) => c.id === btn.dataset.catPhoto);
-      if (!cat?.photo) return;
-      openLightbox([{ src: cat.photo, title: cat.name, meta: `${cat.role} · ${cat.alignment}` }], 0);
+      const portraits = CATS.filter((c) => c.photo).map((c) => ({
+        src: c.photo,
+        title: c.name,
+        meta: `${c.role} · ${c.alignment}`,
+      }));
+      const idx = CATS.filter((c) => c.photo).findIndex((c) => c.id === btn.dataset.catPhoto);
+      if (idx === -1) return;
+      openLightbox(portraits, idx);
     });
   });
 }
