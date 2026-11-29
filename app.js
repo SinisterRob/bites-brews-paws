@@ -11,26 +11,24 @@ const REVIEWS = [
     cover: 'assets/img/course-1.jpg',
     excerpt: 'Chef Zach Engel’s Middle-Eastern 4-course “choose your own adventure” with massive fresh pita, masabacha hummus, lamb basteeya, and biblical-method dessert wine.',
     highlights: ['Masabacha hummus & pita', 'Lamb basteeya', 'Keo St. John Commandaria'],
-    photos: [
-      { src: 'assets/img/course-1.jpg', caption: 'Hummus, salatim, and that unforgettable ballooning pita' },
-      { src: 'assets/img/course-2.jpg', caption: 'Mezze: grape leaves with saffron sauce and duqqa-spiced carrots' },
-      { src: 'assets/img/course-3.jpg', caption: 'Over Coal: tender lamb basteeya' },
-      { src: 'assets/img/course-4.jpg', caption: 'Olive oil cake with airy crispy meringue' },
-      { src: 'assets/img/biblical-wine.jpg', caption: 'Keo St. John Commandaria from Cyprus' },
-    ],
+    verdict: 'Would definitely go back—shalom y’all!',
     sections: [
       {
         heading: 'First Impressions',
         paragraphs: [
           'I visited Galit, a Michelin-starred Middle Eastern restaurant in the heart of Lincoln Park. Immediately upon sitting down, two things stood out: how lively the room was, and how clearly you could see straight into the bustling kitchen.',
           'I ordered the “4-course choose your own adventure” with the wine accompaniment—excited to explore spices and dishes I don’t usually get to try.'
-        ]
+        ],
+        photos: []
       },
       {
         heading: 'Hummus & Salatim',
         paragraphs: [
           'We started with masabacha hummus, labneh, sweet potato, ezme, and pickles. My first thought when the plates landed: “Wow, look at the size of that pita bread!” The labneh with warm pita felt like a sweet-and-tangy upgrade to butter on a roll, and the masabacha hummus completely changed my mind about hummus.',
           'Paired with Keush ‘Ultra’ Blanc de Noir Brut Nature from Armenia—light, crisp, and bubbly.'
+        ],
+        photos: [
+          { src: 'assets/img/course-1.jpg', caption: 'Hummus, salatim, and that unforgettable ballooning pita' }
         ]
       },
       {
@@ -38,13 +36,20 @@ const REVIEWS = [
         paragraphs: [
           'For mezze, I went with grape leaves (fresh, bright, and balanced by the yellow saffron sauce) and warm, earthy duqqa-spiced carrots paired with Yarden ‘Golan Heights’ Chardonnay.',
           'The main course—lamb basteeya paired with Chateau Musar Gaston Hochar from Lebanon—was tender and reminiscent of a savory-sweet pot pie with its light dusting of powdered sugar, alongside a crispy bite of mushroom schnitzel.'
+        ],
+        photos: [
+          { src: 'assets/img/course-2.jpg', caption: 'Mezze: grape leaves with saffron sauce and duqqa-spiced carrots' },
+          { src: 'assets/img/course-3.jpg', caption: 'Over Coal: tender lamb basteeya' }
         ]
       },
       {
-        heading: 'Dessert & Verdict',
+        heading: 'Dessert',
         paragraphs: [
-          'Finished with olive oil cake topped with cloud-like crispy meringue, paired with Keo St. John Commandaria from Cyprus—a deeply sweet dessert wine made in a centuries-old solera-style method.',
-          'Overall score: 4.6 / 5.0. Would definitely go back—shalom y’all!'
+          'Finished with olive oil cake topped with cloud-like crispy meringue, paired with Keo St. John Commandaria from Cyprus—a deeply sweet dessert wine made in a centuries-old solera-style method.'
+        ],
+        photos: [
+          { src: 'assets/img/course-4.jpg', caption: 'Olive oil cake with airy crispy meringue' },
+          { src: 'assets/img/biblical-wine.jpg', caption: 'Keo St. John Commandaria from Cyprus' }
         ]
       }
     ]
@@ -61,17 +66,17 @@ const REVIEWS = [
     cover: 'assets/img/mocha-cookie.jpg',
     excerpt: 'A tucked-away West Loop gem serving the High Five Mocha—orange peel, Japanese sanshō spice, optional Lion’s Mane—and a massive powdered-sugar chocolate cookie.',
     highlights: ['High Five Mocha', 'Lion’s Mane add-in', 'Green Street BBQ next door'],
-    photos: [
-      { src: 'assets/img/mocha-cookie.jpg', caption: 'High Five Mocha + oversized chocolate cookie' },
-      { src: 'assets/img/chandelier.jpg', caption: 'Dimly lit chandelier and graffiti-lined waiting area' },
-      { src: 'assets/img/skateboard.jpg', caption: 'Artsy, cozy West Loop café interior' },
-    ],
+    verdict: 'Gets crowded at peak hours and priced like specialty coffee, but the vibe, creative menu, and add-in options (CBD or Lion’s Mane) make it a West Loop standout.',
     sections: [
       {
         heading: 'Trendy & Curated',
         paragraphs: [
           'Sawada Coffee is a tucked-away gem in the busy West Loop. Step through the front door and you’re greeted by sticker-covered walls, a dimly lit chandelier, and a line that moves fast despite stretching toward the street.',
           'Past the coffee bar sits a large sunken dining area shared with Green Street Smoked Meats—making the whole space effortlessly cool to hang out in.'
+        ],
+        photos: [
+          { src: 'assets/img/chandelier.jpg', caption: 'Dimly lit chandelier and graffiti-lined waiting area' },
+          { src: 'assets/img/skateboard.jpg', caption: 'Artsy, cozy West Loop café interior' }
         ]
       },
       {
@@ -79,12 +84,9 @@ const REVIEWS = [
         paragraphs: [
           'Mocha is my go-to coffee, and the High Five Mocha (inspired by sister spot High Five Ramen) tastes nothing like an ordinary mocha. Bright orange peel leads the way alongside aromatic Japanese sanshō spice, chocolate, and espresso. I added Lion’s Mane mushroom for $3 and finished it in roughly 30 seconds flat.',
           'The chocolate powdered-sugar cookie was rich, ultra-sweet, and easily big enough to split.'
-        ]
-      },
-      {
-        heading: 'Verdict',
-        paragraphs: [
-          'Overall score: 4.4 / 5.0. Gets crowded at peak hours and priced like specialty coffee, but the vibe, creative menu, and add-in options (CBD or Lion’s Mane) make it a West Loop standout.'
+        ],
+        photos: [
+          { src: 'assets/img/mocha-cookie.jpg', caption: 'High Five Mocha + oversized chocolate cookie' }
         ]
       }
     ]
@@ -101,23 +103,25 @@ const REVIEWS = [
     cover: 'assets/img/src-2.jpg',
     excerpt: 'Longganisa sausage, crunchy garlic fried rice, and the warmest family-owned kitchen energy in the neighborhood.',
     highlights: ['Manila Breakfast', 'Sweet longganisa sausage', 'Warm family hospitality'],
-    photos: [
-      { src: 'assets/img/src-2.jpg', caption: 'The Manila Breakfast: sweet longganisa and garlic fried rice' },
-      { src: 'assets/img/src-1.jpg', caption: 'Cozy neighborhood café vibes' },
-    ],
+    verdict: 'Authentic, welcoming, and a local family-owned business I’m thrilled to support.',
     sections: [
       {
         heading: 'Manila Breakfast',
         paragraphs: [
           'Sun Rey Cafe serves classic American and Filipino breakfast dishes near Wicker Park and Humboldt Park. When in doubt I go for the house specialty, and the Filipino family who owns the café assured me I’d love the Manila Breakfast.',
           'You can look straight into the open kitchen while the staff chats warmly with guests—it genuinely felt like eating in a Filipino grandma’s personal kitchen.'
+        ],
+        photos: [
+          { src: 'assets/img/src-1.jpg', caption: 'Cozy neighborhood café vibes' }
         ]
       },
       {
-        heading: 'The Plate & Verdict',
+        heading: 'The Plate',
         paragraphs: [
-          'The sweet longganisa sausage was a delicious surprise paired with crunchy, garlicky fried rice. Pro tip for next time: ask for the fried egg over-easy so the yolk mixes right into the garlic rice.',
-          'Overall score: 4.3 / 5.0. Authentic, welcoming, and a local family-owned business I’m thrilled to support.'
+          'The sweet longganisa sausage was a delicious surprise paired with crunchy, garlicky fried rice. Pro tip for next time: ask for the fried egg over-easy so the yolk mixes right into the garlic rice.'
+        ],
+        photos: [
+          { src: 'assets/img/src-2.jpg', caption: 'The Manila Breakfast: sweet longganisa and garlic fried rice' }
         ]
       }
     ]
@@ -134,24 +138,26 @@ const REVIEWS = [
     cover: 'assets/img/bh-1.jpg',
     excerpt: 'An unassuming Lakeview corner spot hiding a warm modern diner, a great glass-served mocha, and a hearty two-sausage house hash.',
     highlights: ['House Hash with dijon aioli', 'Hot mocha in glassware', 'Warm modern diner'],
-    photos: [
-      { src: 'assets/img/bh-1.jpg', caption: 'The House Hash: poached eggs, two sausages, potatoes, and dijon aioli' },
-      { src: 'assets/img/bh-2.jpg', caption: 'Hot mocha served in a classic tall glass' },
-      { src: 'assets/img/bh-3.jpg', caption: 'Corner of Ashland & Wellington in Lakeview' },
-    ],
+    verdict: 'Solid Lakeview morning fuel with great service and atmosphere.',
     sections: [
       {
         heading: 'Atmosphere & Coffee',
         paragraphs: [
           'Sitting quietly on the corner of Ashland and Wellington, Breakfast House looks modest from the outside—but step inside and it’s a warm, inviting modern take on a classic diner.',
           'Started with a mocha (forgot to order it iced, which turned out great on a crisp Chicago morning) served in a handsome glass.'
+        ],
+        photos: [
+          { src: 'assets/img/bh-3.jpg', caption: 'Corner of Ashland & Wellington in Lakeview' },
+          { src: 'assets/img/bh-2.jpg', caption: 'Hot mocha served in a classic tall glass' }
         ]
       },
       {
-        heading: 'House Hash & Verdict',
+        heading: 'House Hash',
         paragraphs: [
-          'The House Hash comes loaded with two poached eggs, two kinds of sausage, potatoes, onions, peppers, and dijon aioli. Very filling, flavorful sausages—just add a quick grind of salt and black pepper to wake up the eggs and potatoes.',
-          'Overall score: 4.1 / 5.0. Solid Lakeview morning fuel with great service and atmosphere.'
+          'The House Hash comes loaded with two poached eggs, two kinds of sausage, potatoes, onions, peppers, and dijon aioli. Very filling, flavorful sausages—just add a quick grind of salt and black pepper to wake up the eggs and potatoes.'
+        ],
+        photos: [
+          { src: 'assets/img/bh-1.jpg', caption: 'The House Hash: poached eggs, two sausages, potatoes, and dijon aioli' }
         ]
       }
     ]
@@ -208,6 +214,11 @@ const GALLERY = [
 
 let activeLightboxItems = GALLERY;
 let activeLightboxIndex = 0;
+let activeReviewId = null;
+
+function reviewPhotos(review) {
+  return review.sections.flatMap((s) => s.photos || []);
+}
 
 function initTheme() {
   const root = document.documentElement;
@@ -300,75 +311,154 @@ function renderReviews(filter = 'all', sort = 'score') {
     .filter((r) => filter === 'all' || r.category === filter)
     .sort((a, b) => (sort === 'score' ? b.score - a.score : b.date.localeCompare(a.date)));
 
-  grid.innerHTML = list.map((r) => `
-    <article class="review-card" data-review-id="${r.id}">
-      <div class="review-media">
-        <img src="${r.cover}" alt="${r.title}" loading="lazy">
-      </div>
-      <div class="review-body">
-        <div class="review-meta-row">
-          <p class="card-meta">${r.neighborhood} · ${r.dateLabel}</p>
-          <p class="score-tag" aria-label="Score ${r.score.toFixed(1)} out of 5">${r.score.toFixed(1)} <span>/ 5</span></p>
+  grid.innerHTML = list.map((r) => {
+    const count = reviewPhotos(r).length;
+    return `
+      <article class="review-card" data-review-id="${r.id}">
+        <div class="review-media">
+          <img src="${r.cover}" alt="${r.title}" loading="lazy">
         </div>
-        <h3>${r.title}</h3>
-        <p class="review-excerpt">${r.excerpt}</p>
-        <ul class="highlight-tags">
-          ${r.highlights.map((h) => `<li>${h}</li>`).join('')}
-        </ul>
-        <div class="review-footer">
-          <button class="text-link" type="button" data-open-review="${r.id}">Read full notes <span aria-hidden="true">→</span></button>
-          <span class="photo-count">${r.photos.length} photos</span>
+        <div class="review-body">
+          <div class="review-meta-row">
+            <p class="card-meta">${r.neighborhood} · ${r.dateLabel}</p>
+            <p class="score-tag" aria-label="Score ${r.score.toFixed(1)} out of 5">${r.score.toFixed(1)} <span>/ 5</span></p>
+          </div>
+          <h3>${r.title}</h3>
+          <p class="review-excerpt">${r.excerpt}</p>
+          <ul class="highlight-tags">
+            ${r.highlights.map((h) => `<li>${h}</li>`).join('')}
+          </ul>
+          <div class="review-footer">
+            <button class="text-link" type="button" data-open-review="${r.id}">Read full notes <span aria-hidden="true">→</span></button>
+            <span class="photo-count">${count} photos</span>
+          </div>
         </div>
-      </div>
-    </article>
-  `).join('');
+      </article>
+    `;
+  }).join('');
 
   grid.querySelectorAll('[data-open-review]').forEach((btn) => {
     btn.addEventListener('click', () => openReview(btn.dataset.openReview));
   });
 }
 
-function openReview(id) {
-  const review = REVIEWS.find((r) => r.id === id);
+function openReview(id, updateHash = true) {
+  const idx = REVIEWS.findIndex((r) => r.id === id);
   const dialog = document.getElementById('review-dialog');
-  if (!review || !dialog) return;
+  if (idx === -1 || !dialog) return;
 
-  document.getElementById('dialog-meta').textContent =
-    `${review.neighborhood} · ${review.dateLabel} · ${review.score.toFixed(1)} / 5.0`;
-  document.getElementById('dialog-title').textContent = review.title;
+  const review = REVIEWS[idx];
+  const prevReview = REVIEWS[(idx - 1 + REVIEWS.length) % REVIEWS.length];
+  const nextReview = REVIEWS[(idx + 1) % REVIEWS.length];
+  const allPhotos = reviewPhotos(review);
+  activeReviewId = review.id;
+
+  const crumb = document.getElementById('dialog-crumb');
+  if (crumb) {
+    crumb.textContent = `Field Note ${String(idx + 1).padStart(2, '0')} / ${String(REVIEWS.length).padStart(2, '0')} · ${review.neighborhood}`;
+  }
+
+  let photoCursor = 0;
+  const sectionsHtml = review.sections.map((section, sIdx) => {
+    const sectionNum = String(sIdx + 1).padStart(2, '0');
+    const photos = section.photos || [];
+    const mediaHtml = photos.length ? `
+      <div class="reader-figures ${photos.length === 1 ? 'is-single' : 'is-pair'}">
+        ${photos.map((p) => {
+          const globalIdx = photoCursor++;
+          return `
+            <figure class="reader-figure">
+              <button type="button" data-review-photo="${globalIdx}" aria-label="Enlarge photo: ${p.caption}">
+                <img src="${p.src}" alt="">
+              </button>
+              <figcaption>${p.caption}</figcaption>
+            </figure>
+          `;
+        }).join('')}
+      </div>
+    ` : '';
+
+    return `
+      <section class="reader-section">
+        <div class="reader-prose">
+          <p class="reader-section-num">${sectionNum}</p>
+          <h3>${section.heading}</h3>
+          ${section.paragraphs.map((p) => `<p>${p}</p>`).join('')}
+        </div>
+        ${mediaHtml}
+      </section>
+    `;
+  }).join('');
 
   const body = document.getElementById('dialog-body');
   body.innerHTML = `
-    <div class="dialog-strip">
-      ${review.photos.map((p, idx) => `
-        <figure>
-          <button type="button" data-review-photo="${idx}" aria-label="Enlarge: ${p.caption}">
-            <img src="${p.src}" alt="${p.caption}">
-          </button>
-          <figcaption>${p.caption}</figcaption>
-        </figure>
-      `).join('')}
+    <header class="reader-header">
+      <p class="mono-label">${review.categoryLabel} · ${review.neighborhood} · ${review.dateLabel}</p>
+      <h2 id="dialog-title">${review.title}</h2>
+      <p class="reader-dek">${review.excerpt}</p>
+      <dl class="reader-ledger">
+        <div class="ledger-cell is-accent">
+          <dt>Score</dt>
+          <dd>${review.score.toFixed(1)} <span>/ 5.0</span></dd>
+        </div>
+        <div class="ledger-cell">
+          <dt>Neighborhood</dt>
+          <dd>${review.neighborhood}</dd>
+        </div>
+        <div class="ledger-cell">
+          <dt>Visited</dt>
+          <dd>${review.dateLabel}</dd>
+        </div>
+        <div class="ledger-cell is-wide">
+          <dt>Standouts</dt>
+          <dd>${review.highlights.join(' · ')}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="reader-flow">
+      ${sectionsHtml}
     </div>
-    <div class="dialog-prose">
-      ${review.sections.map((s) => `
-        <section>
-          <h3>${s.heading}</h3>
-          ${s.paragraphs.map((p) => `<p>${p}</p>`).join('')}
-        </section>
-      `).join('')}
-    </div>
+
+    <aside class="reader-verdict" aria-label="Verdict">
+      <div class="verdict-score">
+        <span class="mono-label">Verdict</span>
+        <strong>${review.score.toFixed(1)}<span> / 5.0</span></strong>
+      </div>
+      <p>${review.verdict}</p>
+    </aside>
+
+    <nav class="reader-pager" aria-label="More reviews">
+      <button type="button" class="pager-btn" data-jump-review="${prevReview.id}">
+        <span class="mono-label">← Previous</span>
+        <strong>${prevReview.title}</strong>
+      </button>
+      <button type="button" class="pager-btn is-next" data-jump-review="${nextReview.id}">
+        <span class="mono-label">Next →</span>
+        <strong>${nextReview.title}</strong>
+      </button>
+    </nav>
   `;
 
   body.querySelectorAll('[data-review-photo]').forEach((btn) => {
     btn.addEventListener('click', () => {
       openLightbox(
-        review.photos.map((p) => ({ src: p.src, title: review.title, meta: p.caption })),
+        allPhotos.map((p) => ({ src: p.src, title: review.title, meta: p.caption })),
         Number(btn.dataset.reviewPhoto)
       );
     });
   });
 
-  dialog.showModal();
+  body.querySelectorAll('[data-jump-review]').forEach((btn) => {
+    btn.addEventListener('click', () => openReview(btn.dataset.jumpReview));
+  });
+
+  if (updateHash && history.replaceState) {
+    history.replaceState(null, '', `#review/${review.id}`);
+  }
+
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
 }
 
 function renderCats() {
@@ -443,7 +533,25 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const reviewDialog = document.getElementById('review-dialog');
+  const clearReviewHash = () => {
+    activeReviewId = null;
+    if (location.hash.startsWith('#review/') && history.replaceState) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  };
+
   document.getElementById('dialog-close')?.addEventListener('click', () => reviewDialog?.close());
+  document.getElementById('dialog-prev')?.addEventListener('click', () => {
+    if (!activeReviewId) return;
+    const idx = REVIEWS.findIndex((r) => r.id === activeReviewId);
+    openReview(REVIEWS[(idx - 1 + REVIEWS.length) % REVIEWS.length].id);
+  });
+  document.getElementById('dialog-next')?.addEventListener('click', () => {
+    if (!activeReviewId) return;
+    const idx = REVIEWS.findIndex((r) => r.id === activeReviewId);
+    openReview(REVIEWS[(idx + 1) % REVIEWS.length].id);
+  });
+  reviewDialog?.addEventListener('close', clearReviewHash);
   reviewDialog?.addEventListener('click', (e) => {
     if (e.target === reviewDialog) reviewDialog.close();
   });
@@ -465,4 +573,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.key === 'ArrowLeft') openLightbox(activeLightboxItems, activeLightboxIndex - 1);
     if (e.key === 'ArrowRight') openLightbox(activeLightboxItems, activeLightboxIndex + 1);
   });
+
+  if (location.hash.startsWith('#review/')) {
+    openReview(location.hash.slice('#review/'.length), false);
+  }
 });

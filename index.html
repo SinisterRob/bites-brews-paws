@@ -231,13 +231,14 @@
   <dialog class="reader-dialog" id="review-dialog" aria-labelledby="dialog-title">
     <div class="dialog-shell">
       <div class="dialog-top">
-        <div>
-          <p class="mono-label" id="dialog-meta"></p>
-          <h2 id="dialog-title"></h2>
+        <p class="mono-label" id="dialog-crumb">Field Note</p>
+        <div class="dialog-top-actions">
+          <button class="lightbox-nav" type="button" id="dialog-prev" aria-label="Previous review">← Prev</button>
+          <button class="lightbox-nav" type="button" id="dialog-next" aria-label="Next review">Next →</button>
+          <button class="dialog-close" type="button" id="dialog-close" aria-label="Close review">ESC</button>
         </div>
-        <button class="dialog-close" type="button" id="dialog-close" aria-label="Close review">ESC</button>
       </div>
-      <div class="dialog-body" id="dialog-body"></div>
+      <article class="dialog-article" id="dialog-body"></article>
     </div>
   </dialog>
 
