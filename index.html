@@ -1,16 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="bites | brews | paws — Robert Jurgens's Chicago food &amp; coffee journal, photography, and life with four cats: Margalo, Simba, Clio, and Enyo.">
-  <meta name="theme-color" content="#faf6f0">
   <title>bites | brews | paws — Chicago Food, Coffee &amp; Four Cats</title>
+  <meta name="description" content="bites | brews | paws — Robert Jurgens’s Chicago food and coffee notes, photography, and life with four cats: Margalo, Simba, Clio, and Enyo.">
+  <meta name="author" content="Robert Jurgens">
+  <meta name="theme-color" content="#f7f4ee">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+
+  <!-- Prevent dark-mode flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('bbp-theme');
+        var dark = saved === 'dark' || (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) {
+          document.documentElement.dataset.theme = 'dark';
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.content = '#0e1013';
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
@@ -19,18 +35,21 @@
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top" aria-label="bites brews paws homepage">
-        <span class="brand-mark" aria-hidden="true">bbp</span>
-        <span class="brand-title">bites <span>|</span> brews <span>|</span> paws</span>
+      <a class="brand" href="#top" aria-label="bites brews paws — Back to top">
+        <span class="monogram" aria-hidden="true">bbp</span>
+        <span class="brand-text">
+          <span class="brand-name">bites <span class="brand-sep" aria-hidden="true">|</span> brews <span class="brand-sep" aria-hidden="true">|</span> paws</span>
+          <span class="brand-sub">Chicago</span>
+        </span>
       </a>
       <div class="header-right">
-        <nav class="site-nav" aria-label="Main navigation">
-          <a href="#reviews">Bites &amp; Brews</a>
-          <a href="#paws">The Four Cats</a>
-          <a href="#gallery">Photography</a>
-          <a href="#about">About</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#reviews" data-nav="reviews">Reviews</a>
+          <a href="#paws" data-nav="paws">The Cats</a>
+          <a href="#gallery" data-nav="gallery">Photography</a>
+          <a href="#about" data-nav="about">About</a>
         </nav>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch color theme" title="Toggle daytime / café dark mode">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch color theme" title="Toggle light / dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"/>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
@@ -41,47 +60,56 @@
         </button>
       </div>
     </div>
+    <nav class="mobile-nav" aria-label="Mobile">
+      <div class="wrap mobile-nav-inner">
+        <a href="#reviews" data-nav="reviews">Reviews</a>
+        <a href="#paws" data-nav="paws">The Cats</a>
+        <a href="#gallery" data-nav="gallery">Photography</a>
+        <a href="#about" data-nav="about">About</a>
+      </div>
+    </nav>
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Chicago Field Journal · By Robert Jurgens</p>
-          <h1 id="hero-title">Good plates, specialty pours, and <em>four cats</em> running the house.</h1>
-          <p class="lede">Honest neighborhood reviews across Chicago—from Michelin-starred pita in Lincoln Park to tucked-away West Loop mochas and family-run Filipino breakfasts—plus snapshots of Margalo, Simba, Clio, and Enyo.</p>
-          <div class="actions">
-            <a class="button primary" href="#reviews">Browse reviews</a>
-            <a class="button secondary" href="#paws">Meet the four cats</a>
-          </div>
-          <dl class="hero-stats">
-            <div>
-              <dt>Home base</dt>
-              <dd>Chicago, IL</dd>
-            </div>
-            <div>
-              <dt>Go-to order</dt>
-              <dd>Iced mocha</dd>
-            </div>
-            <div>
-              <dt>Household bosses</dt>
-              <dd>4 cats</dd>
-            </div>
-          </dl>
+    <div class="author-intro">
+      <div class="wrap author-inner">
+        <p>Chicago food &amp; coffee notes, photography, and four cats — by Robert Jurgens.</p>
+        <a class="text-link" href="https://sinisterrob.github.io/" target="_blank" rel="noopener noreferrer">Actuarial profile (FCAS) <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <section class="section masthead" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="masthead-copy">
+          <p class="mono-label">Field Journal · Chicago, IL</p>
+          <h1 id="hero-title">Good plates, specialty pours, and four cats running the house.</h1>
+          <p class="lede">Neighborhood notes across Chicago—from Michelin-starred pita in Lincoln Park to West Loop mochas and family-run Filipino breakfasts—alongside snapshots of Margalo, Simba, Clio, and Enyo.</p>
         </div>
 
-        <div class="hero-collage" aria-label="Featured photographs">
-          <figure class="collage-card main">
+        <div class="masthead-strip" aria-label="Featured photographs">
+          <figure class="strip-frame">
             <img src="assets/img/course-1.jpg" alt="Fresh pita bread, masabacha hummus, labneh, sweet potato, ezme, and pickles at Galit in Lincoln Park">
-            <figcaption>Galit (★) · Lincoln Park</figcaption>
+            <figcaption>
+              <span class="cap-title">Galit (★)</span>
+              <span class="cap-meta">Lincoln Park · Bites</span>
+            </figcaption>
           </figure>
-          <figure class="collage-card top-right">
-            <img src="assets/img/enyo.jpg" alt="Enyo the cat">
-            <figcaption>Enyo · Options sleeve</figcaption>
-          </figure>
-          <figure class="collage-card bottom-right">
+          <figure class="strip-frame">
             <img src="assets/img/mocha-cookie.jpg" alt="High Five Mocha and powdered-sugar chocolate cookie at Sawada Coffee">
-            <figcaption>Sawada Coffee · West Loop</figcaption>
+            <figcaption>
+              <span class="cap-title">Sawada Coffee</span>
+              <span class="cap-meta">West Loop · Brews</span>
+            </figcaption>
+          </figure>
+          <figure class="strip-frame">
+            <img src="assets/img/enyo.jpg" alt="Enyo the cat">
+            <figcaption>
+              <span class="cap-title">Enyo</span>
+              <span class="cap-meta">The Paws · Portrait</span>
+            </figcaption>
           </figure>
         </div>
       </div>
@@ -89,24 +117,34 @@
 
     <section class="section" id="reviews" aria-labelledby="reviews-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-heading">
           <div>
-            <p class="eyebrow">Bites &amp; Brews</p>
+            <p class="mono-label">01 · Bites &amp; Brews</p>
             <h2 id="reviews-title">Chicago Reviews</h2>
           </div>
-          <div class="filter-bar" role="toolbar" aria-label="Filter and sort reviews">
-            <div class="segmented" role="group" aria-label="Category filter">
-              <button type="button" data-filter="all" aria-pressed="true">All (4)</button>
-              <button type="button" data-filter="bites" aria-pressed="false">Bites (3)</button>
-              <button type="button" data-filter="brews" aria-pressed="false">Brews (1)</button>
-            </div>
-            <label class="sort-wrap">
-              <span class="sr-only">Sort reviews</span>
-              <select id="review-sort">
-                <option value="score">Highest rated</option>
-                <option value="date">Newest first</option>
-              </select>
-            </label>
+          <label class="sort-wrap">
+            <span class="mono-label">Sort</span>
+            <select id="review-sort" aria-label="Sort reviews">
+              <option value="score">Highest rated</option>
+              <option value="date">Newest first</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-tabs-row">
+          <div class="filter-tabs" role="group" aria-label="Filter reviews by category">
+            <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">
+              <span>All</span>
+              <span class="tab-count">04</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="bites" aria-pressed="false">
+              <span>Bites</span>
+              <span class="tab-count">03</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter="brews" aria-pressed="false">
+              <span>Brews</span>
+              <span class="tab-count">01</span>
+            </button>
           </div>
         </div>
 
@@ -114,17 +152,15 @@
       </div>
     </section>
 
-    <section class="section paws-section" id="paws" aria-labelledby="paws-title">
+    <section class="section section-tinted" id="paws" aria-labelledby="paws-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-heading">
           <div>
-            <p class="eyebrow">The Paws · Four Cats, Four Personalities</p>
-            <h2 id="paws-title">Meet Margalo, Simba, Clio &amp; Enyo</h2>
+            <p class="mono-label">02 · The Paws</p>
+            <h2 id="paws-title">Margalo, Simba, Clio &amp; Enyo</h2>
           </div>
-          <span class="cat-vote-status" id="vote-status">Cast a playful Cat of the Week vote below</span>
+          <p class="section-aside">Four cats, four distinct energies (and a tongue-in-cheek portfolio sleeve personality for each).</p>
         </div>
-
-        <p class="section-intro">Every good food and coffee blog needs a feline editorial board. Here’s the four-cat roster—each with a distinct energy (and a tongue-in-cheek portfolio sleeve personality).</p>
 
         <div class="cat-grid" id="cat-grid"></div>
       </div>
@@ -132,12 +168,12 @@
 
     <section class="section" id="gallery" aria-labelledby="gallery-title">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-heading">
           <div>
-            <p class="eyebrow">Snapshots</p>
+            <p class="mono-label">03 · Snapshots</p>
             <h2 id="gallery-title">Photography</h2>
           </div>
-          <p class="gallery-hint">Click any photo to view full frame</p>
+          <p class="mono-label">Select any frame to enlarge</p>
         </div>
 
         <div class="photo-grid" id="photo-grid"></div>
@@ -146,25 +182,25 @@
 
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap about-split">
-        <div>
-          <p class="eyebrow">Behind the Blog</p>
+        <div class="about-main">
+          <p class="mono-label">04 · Behind the Journal</p>
           <h2 id="about-title">About Robert</h2>
           <p class="about-copy">I’m Robert—a Chicago-based property &amp; casualty actuary (FCAS) who spends weekends tracking down great neighborhood plates, testing specialty mochas, taking photos, biking and running around the city, playing saxophone and chess, watching Texas Longhorns football, and hanging out with my four cats.</p>
           <p class="about-copy">I also occasionally write about Bayesian modeling and data visualization (including a three-part <em>Spaceship Titanic</em> Stan &amp; GAM walkthrough), while keeping my professional actuarial work and Rust/WebAssembly experiments on my profile site.</p>
           <div class="actions">
-            <a class="button primary" href="../dist/index.html">Professional profile (FCAS) ↗</a>
-            <a class="button secondary" href="https://github.com/SinisterRob">GitHub ↗</a>
+            <a class="button primary" href="https://sinisterrob.github.io/" target="_blank" rel="noopener noreferrer">Professional profile (FCAS) ↗</a>
+            <a class="button secondary" href="https://github.com/SinisterRob" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </div>
 
-        <aside class="notes-card">
-          <p class="mono-label">Data &amp; Modeling Notes</p>
+        <aside class="notes-panel">
+          <p class="mono-label">Data &amp; Modeling Notes · Archive</p>
           <h3>Spaceship Titanic · Bayesian Series</h3>
           <p>A three-part walkthrough using R, Stan, and GAMs to predict passenger transport probabilities and evaluate models with ROC curves.</p>
           <ul class="series-list">
-            <li><a href="https://bitesbrewspaws.com/blog/2024-03-08-spaceship-titanic-part-1/index.html">Part 1 — Exploratory Analysis &amp; Logistic Structure ↗</a></li>
-            <li><a href="https://bitesbrewspaws.com/blog/2024-03-09-spaceship-titanic-part-2/index.html">Part 2 — Building a Stan Model ↗</a></li>
-            <li><a href="https://bitesbrewspaws.com/blog/2024-03-10-spaceship-titanic-part-3/index.html">Part 3 — GAMs &amp; ROC Curves ↗</a></li>
+            <li><span>01</span> Exploratory Analysis &amp; Logistic Structure</li>
+            <li><span>02</span> Building a Stan Model</li>
+            <li><span>03</span> GAMs &amp; ROC Curves</li>
           </ul>
         </aside>
       </div>
@@ -172,15 +208,21 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <div>
-        <p class="brand-title">bites <span>|</span> brews <span>|</span> paws</p>
-        <p class="footer-note">Chicago food, coffee, photography, and Margalo, Simba, Clio &amp; Enyo.</p>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div>
+          <p class="footer-title">bites <span>|</span> brews <span>|</span> paws</p>
+          <p class="footer-meta">Chicago food, coffee, photography, and Margalo, Simba, Clio &amp; Enyo.</p>
+        </div>
+        <div class="footer-links">
+          <a class="button secondary" href="mailto:robertdjurgens@gmail.com">Email</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/robert-jurgens-fcas-352017143/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="button secondary" href="https://github.com/SinisterRob" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
       </div>
-      <div class="footer-links">
-        <a href="mailto:robertdjurgens@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/robert-jurgens-fcas-352017143/">LinkedIn</a>
-        <a href="https://github.com/SinisterRob">GitHub</a>
+      <div class="footer-colophon">
+        <p>Static HTML, CSS &amp; JS · <a class="colophon-link" href="https://sinisterrob.github.io/" target="_blank" rel="noopener noreferrer">sinisterrob.github.io</a></p>
+        <a class="colophon-link" href="#top">Back to top ↑</a>
       </div>
     </div>
   </footer>
@@ -190,10 +232,10 @@
     <div class="dialog-shell">
       <div class="dialog-top">
         <div>
-          <p class="eyebrow" id="dialog-meta"></p>
+          <p class="mono-label" id="dialog-meta"></p>
           <h2 id="dialog-title"></h2>
         </div>
-        <button class="dialog-close" type="button" id="dialog-close" aria-label="Close review">✕</button>
+        <button class="dialog-close" type="button" id="dialog-close" aria-label="Close review">ESC</button>
       </div>
       <div class="dialog-body" id="dialog-body"></div>
     </div>
@@ -201,11 +243,20 @@
 
   <!-- Photo Lightbox Modal -->
   <dialog class="lightbox-dialog" id="lightbox-dialog" aria-label="Full photograph">
-    <button class="dialog-close lightbox-close" type="button" id="lightbox-close" aria-label="Close photo">✕</button>
-    <figure class="lightbox-figure">
-      <img id="lightbox-img" alt="">
-      <figcaption id="lightbox-cap"></figcaption>
-    </figure>
+    <div class="lightbox-panel">
+      <div class="lightbox-bar">
+        <p class="mono-label" id="lightbox-counter"></p>
+        <div class="lightbox-controls">
+          <button class="lightbox-nav" type="button" id="lightbox-prev" aria-label="Previous photo">←</button>
+          <button class="lightbox-nav" type="button" id="lightbox-next" aria-label="Next photo">→</button>
+          <button class="dialog-close" type="button" id="lightbox-close" aria-label="Close photo">ESC</button>
+        </div>
+      </div>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" alt="">
+        <figcaption id="lightbox-cap"></figcaption>
+      </figure>
+    </div>
   </dialog>
 </body>
 </html>

@@ -165,7 +165,7 @@ const CATS = [
     archetype: 'Options Sleeve',
     tagline: 'Sharp, tactical, dormant-until-triggered.',
     photo: 'assets/img/enyo.jpg',
-    accent: '#c85a28',
+    accent: '#9e3a12',
     traits: ['Laser focus', 'Sudden zoomies', 'Window patrol'],
   },
   {
@@ -173,7 +173,7 @@ const CATS = [
     name: 'Margalo',
     archetype: 'Income Sleeve',
     tagline: 'Steady, dividend-reliable energy.',
-    photo: 'assets/img/margalo.jpg',
+    photo: null,
     accent: '#2e6f5e',
     traits: ['Calm anchor', 'Sunbeam specialist', 'Always on schedule'],
   },
@@ -182,7 +182,7 @@ const CATS = [
     name: 'Simba',
     archetype: 'Conviction Sleeve',
     tagline: 'Bold, high-beta presence.',
-    photo: 'assets/img/simba.jpg',
+    photo: null,
     accent: '#b6721f',
     traits: ['Main-character energy', 'Fearless explorer', 'First to the bowl'],
   },
@@ -191,8 +191,8 @@ const CATS = [
     name: 'Clio',
     archetype: 'Macro Sleeve',
     tagline: 'Thoughtful, directional, quiet-observer vibes.',
-    photo: 'assets/img/clio.jpg',
-    accent: '#425b78',
+    photo: null,
+    accent: '#2b5478',
     traits: ['Deep thinker', 'High-perch analyst', 'Selective snuggles'],
   },
 ];
@@ -206,6 +206,9 @@ const GALLERY = [
   { src: 'assets/img/skateboard.jpg', title: 'Sawada Café Details', meta: 'West Loop · Brews' },
 ];
 
+let activeLightboxItems = GALLERY;
+let activeLightboxIndex = 0;
+
 function initTheme() {
   const root = document.documentElement;
   const btn = document.getElementById('theme-toggle');
@@ -214,7 +217,7 @@ function initTheme() {
   const apply = (theme) => {
     root.dataset.theme = theme;
     btn?.setAttribute('aria-pressed', String(theme === 'dark'));
-    meta?.setAttribute('content', theme === 'dark' ? '#14110f' : '#faf6f0');
+    meta?.setAttribute('content', theme === 'dark' ? '#0e1013' : '#f7f4ee');
   };
 
   let saved = null;
@@ -226,6 +229,67 @@ function initTheme() {
     apply(next);
     try { localStorage.setItem('bbp-theme', next); } catch (_) {}
   });
+}
+
+function initScrollChrome() {
+  const bar = document.getElementById('scroll-progress-bar');
+  const sections = ['reviews', 'paws', 'gallery', 'about']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+  const navLinks = document.querySelectorAll('[data-nav]');
+
+  const updateProgress = () => {
+    if (!bar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = `scaleX(${pct})`;
+  };
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        const id = visible.target.id;
+        navLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.dataset.nav === id);
+        });
+      },
+      { rootMargin: '-20% 0px -55% 0px', threshold: [0.1, 0.4] }
+    );
+    sections.forEach((sec) => io.observe(sec));
+  }
+}
+
+function openLightbox(items, index) {
+  const lightbox = document.getElementById('lightbox-dialog');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbCap = document.getElementById('lightbox-cap');
+  const lbCounter = document.getElementById('lightbox-counter');
+  const prevBtn = document.getElementById('lightbox-prev');
+  const nextBtn = document.getElementById('lightbox-next');
+  if (!lightbox || !items.length) return;
+
+  activeLightboxItems = items;
+  activeLightboxIndex = ((index % items.length) + items.length) % items.length;
+  const item = activeLightboxItems[activeLightboxIndex];
+
+  lbImg.src = item.src;
+  lbImg.alt = item.title || item.caption || '';
+  lbCap.textContent = item.meta ? `${item.title} — ${item.meta}` : (item.caption || '');
+  if (lbCounter) {
+    lbCounter.textContent = `${String(activeLightboxIndex + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+  }
+  const single = items.length <= 1;
+  if (prevBtn) prevBtn.hidden = single;
+  if (nextBtn) nextBtn.hidden = single;
+
+  if (!lightbox.open) lightbox.showModal();
 }
 
 function renderReviews(filter = 'all', sort = 'score') {
@@ -240,17 +304,21 @@ function renderReviews(filter = 'all', sort = 'score') {
     <article class="review-card" data-review-id="${r.id}">
       <div class="review-media">
         <img src="${r.cover}" alt="${r.title}" loading="lazy">
-        <span class="score-pill">${r.score.toFixed(1)} <span>/ 5</span></span>
-        <span class="cat-pill">${r.neighborhood}</span>
       </div>
       <div class="review-body">
-        <p class="card-meta">${r.categoryLabel} · ${r.dateLabel}</p>
+        <div class="review-meta-row">
+          <p class="card-meta">${r.neighborhood} · ${r.dateLabel}</p>
+          <p class="score-tag" aria-label="Score ${r.score.toFixed(1)} out of 5">${r.score.toFixed(1)} <span>/ 5</span></p>
+        </div>
         <h3>${r.title}</h3>
         <p class="review-excerpt">${r.excerpt}</p>
         <ul class="highlight-tags">
           ${r.highlights.map((h) => `<li>${h}</li>`).join('')}
         </ul>
-        <button class="read-btn" type="button" data-open-review="${r.id}">Read full review →</button>
+        <div class="review-footer">
+          <button class="text-link" type="button" data-open-review="${r.id}">Read full notes <span aria-hidden="true">→</span></button>
+          <span class="photo-count">${r.photos.length} photos</span>
+        </div>
       </div>
     </article>
   `).join('');
@@ -266,15 +334,17 @@ function openReview(id) {
   if (!review || !dialog) return;
 
   document.getElementById('dialog-meta').textContent =
-    `${review.neighborhood} · ${review.dateLabel} · Score ${review.score.toFixed(1)} / 5.0`;
+    `${review.neighborhood} · ${review.dateLabel} · ${review.score.toFixed(1)} / 5.0`;
   document.getElementById('dialog-title').textContent = review.title;
 
   const body = document.getElementById('dialog-body');
   body.innerHTML = `
     <div class="dialog-strip">
-      ${review.photos.map((p) => `
+      ${review.photos.map((p, idx) => `
         <figure>
-          <img src="${p.src}" alt="${p.caption}">
+          <button type="button" data-review-photo="${idx}" aria-label="Enlarge: ${p.caption}">
+            <img src="${p.src}" alt="${p.caption}">
+          </button>
           <figcaption>${p.caption}</figcaption>
         </figure>
       `).join('')}
@@ -289,99 +359,53 @@ function openReview(id) {
     </div>
   `;
 
+  body.querySelectorAll('[data-review-photo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      openLightbox(
+        review.photos.map((p) => ({ src: p.src, title: review.title, meta: p.caption })),
+        Number(btn.dataset.reviewPhoto)
+      );
+    });
+  });
+
   dialog.showModal();
 }
 
 function renderCats() {
   const grid = document.getElementById('cat-grid');
-  const statusEl = document.getElementById('vote-status');
   if (!grid) return;
 
-  let votes = { enyo: 3, margalo: 3, simba: 2, clio: 2 };
-  let picked = null;
-  try {
-    const saved = JSON.parse(localStorage.getItem('bbp-cat-votes') || 'null');
-    if (saved && saved.votes) {
-      votes = saved.votes;
-      picked = saved.picked || null;
-    }
-  } catch (_) {}
-
-  const draw = () => {
-    const leader = Object.entries(votes).sort((a, b) => b[1] - a[1])[0][0];
-    const leaderName = CATS.find((c) => c.id === leader)?.name || 'Enyo';
-    if (statusEl) {
-      statusEl.textContent = picked
-        ? `You backed ${CATS.find((c) => c.id === picked)?.name}! Current Cat of the Week leader: ${leaderName}`
-        : `Current Cat of the Week leader: ${leaderName} · Cast a vote below`;
-    }
-
-    grid.innerHTML = CATS.map((cat) => {
-      const isPicked = picked === cat.id;
-      const isLeader = leader === cat.id;
-      return `
-        <article class="cat-card ${isLeader ? 'is-leader' : ''}" style="--cat-accent: ${cat.accent}">
-          <div class="cat-portrait" data-cat-portrait="${cat.id}">
-            <img src="${cat.photo}" alt="${cat.name}" onerror="this.parentElement.classList.add('is-placeholder'); this.remove();">
-            <div class="cat-placeholder" aria-hidden="true">
-              <svg viewBox="0 0 120 120" width="68" height="68" fill="none">
-                <path d="M28 52L24 22l22 15a34 34 0 0 1 28 0l22-15-4 30c4 7 6 15 6 23 0 21-17 35-38 35S22 96 22 75c0-8 2-16 6-23z" fill="currentColor" opacity=".16"/>
-                <circle cx="46" cy="68" r="4" fill="currentColor"/>
-                <circle cx="74" cy="68" r="4" fill="currentColor"/>
-                <path d="M55 78l5 4 5-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>${cat.name}</span>
-              <small>Add assets/img/${cat.id}.jpg</small>
-            </div>
-            ${isLeader ? '<span class="crown-badge">★ Leading</span>' : ''}
-          </div>
-          <div class="cat-info">
-            <div class="cat-head">
-              <h3>${cat.name}</h3>
-              <span class="sleeve-pill">${cat.archetype}</span>
-            </div>
-            <p class="cat-tagline">${cat.tagline}</p>
-            <ul class="cat-traits">
-              ${cat.traits.map((t) => `<li>${t}</li>`).join('')}
-            </ul>
-            <button class="vote-btn ${isPicked ? 'is-voted' : ''}" type="button" data-vote-cat="${cat.id}">
-              <span>${isPicked ? '✓ Voted Cat of the Week' : `Vote for ${cat.name}`}</span>
-              <span class="vote-count">${votes[cat.id]}</span>
-            </button>
-          </div>
-        </article>
-      `;
-    }).join('');
-
-    grid.querySelectorAll('[data-vote-cat]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.voteCat;
-        if (picked === id) return;
-        if (picked && votes[picked] > 0) votes[picked] -= 1;
-        votes[id] = (votes[id] || 0) + 1;
-        picked = id;
-        try {
-          localStorage.setItem('bbp-cat-votes', JSON.stringify({ votes, picked }));
-        } catch (_) {}
-        draw();
-      });
-    });
-  };
-
-  draw();
+  grid.innerHTML = CATS.map((cat) => `
+    <article class="cat-card ${cat.photo ? 'has-photo' : ''}" style="--cat-accent: ${cat.accent}">
+      ${cat.photo ? `
+        <div class="cat-photo">
+          <img src="${cat.photo}" alt="${cat.name}" loading="lazy">
+        </div>
+      ` : ''}
+      <div class="cat-info">
+        <div class="cat-head">
+          <h3>${cat.name}</h3>
+          <span class="sleeve-tag">${cat.archetype}</span>
+        </div>
+        <p class="cat-tagline">${cat.tagline}</p>
+        <ul class="cat-traits">
+          ${cat.traits.map((t) => `<li>${t}</li>`).join('')}
+        </ul>
+      </div>
+    </article>
+  `).join('');
 }
 
 function renderGallery() {
   const grid = document.getElementById('photo-grid');
-  const lightbox = document.getElementById('lightbox-dialog');
-  const lbImg = document.getElementById('lightbox-img');
-  const lbCap = document.getElementById('lightbox-cap');
   if (!grid) return;
 
   grid.innerHTML = GALLERY.map((item, idx) => `
     <button class="photo-tile" type="button" data-photo-idx="${idx}">
-      <img src="${item.src}" alt="${item.title}">
-      <span class="photo-overlay">
+      <span class="photo-frame">
+        <img src="${item.src}" alt="${item.title}" loading="lazy">
+      </span>
+      <span class="photo-caption">
         <strong>${item.title}</strong>
         <span>${item.meta}</span>
       </span>
@@ -389,19 +413,13 @@ function renderGallery() {
   `).join('');
 
   grid.querySelectorAll('[data-photo-idx]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const item = GALLERY[Number(btn.dataset.photoIdx)];
-      if (!item || !lightbox) return;
-      lbImg.src = item.src;
-      lbImg.alt = item.title;
-      lbCap.textContent = `${item.title} — ${item.meta}`;
-      lightbox.showModal();
-    });
+    btn.addEventListener('click', () => openLightbox(GALLERY, Number(btn.dataset.photoIdx)));
   });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initScrollChrome();
 
   let currentFilter = 'all';
   let currentSort = 'score';
@@ -432,7 +450,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const lightbox = document.getElementById('lightbox-dialog');
   document.getElementById('lightbox-close')?.addEventListener('click', () => lightbox?.close());
+  document.getElementById('lightbox-prev')?.addEventListener('click', () => {
+    openLightbox(activeLightboxItems, activeLightboxIndex - 1);
+  });
+  document.getElementById('lightbox-next')?.addEventListener('click', () => {
+    openLightbox(activeLightboxItems, activeLightboxIndex + 1);
+  });
   lightbox?.addEventListener('click', (e) => {
     if (e.target === lightbox) lightbox.close();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox?.open) return;
+    if (e.key === 'ArrowLeft') openLightbox(activeLightboxItems, activeLightboxIndex - 1);
+    if (e.key === 'ArrowRight') openLightbox(activeLightboxItems, activeLightboxIndex + 1);
   });
 });
