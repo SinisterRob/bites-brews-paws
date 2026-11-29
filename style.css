@@ -791,49 +791,68 @@ button, select {
   color: var(--muted);
 }
 
-/* The Four Cats */
+/* The Four Cats — Editorial RPG Character Sheets */
 .cat-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.05rem;
+  gap: 1.15rem;
 }
 
 .cat-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   background: var(--bg-elevated);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--cat-accent, var(--accent));
+  border-top: 3px solid var(--cat-accent, var(--accent));
   border-radius: var(--radius-md);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
 
-.cat-card.has-photo {
-  grid-template-columns: 9.5rem minmax(0, 1fr);
+.cat-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.cat-photo {
-  background: var(--bg-inset);
-  border-right: 1px solid var(--line);
+.cat-avatar {
+  flex: none;
+  width: 3.6rem;
+  height: 3.6rem;
+  padding: 0;
+  border-radius: 0.42rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-subtle);
   overflow: hidden;
+  cursor: zoom-in;
 }
 
-.cat-photo img {
+.cat-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  min-height: 10rem;
 }
 
-.cat-info {
-  display: flex;
-  flex-direction: column;
-  padding: 1.1rem 1.2rem;
+.cat-avatar.is-monogram {
+  display: grid;
+  place-items: center;
+  cursor: default;
+  border-color: color-mix(in srgb, var(--cat-accent, var(--accent)) 35%, var(--line));
+  background: color-mix(in srgb, var(--cat-accent, var(--accent)) 10%, var(--bg-subtle));
+  color: var(--cat-accent, var(--accent));
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.cat-identity {
   min-width: 0;
+  flex: 1;
 }
 
-.cat-head {
+.cat-title-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -841,45 +860,135 @@ button, select {
   flex-wrap: wrap;
 }
 
-.cat-head h3 {
+.cat-title-row h3 {
   font-family: var(--serif);
-  font-size: 1.38rem;
+  font-size: 1.45rem;
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.12;
 }
 
-.sleeve-tag {
+:root[data-theme="dark"] .cat-card {
+  --cat-accent-ink: color-mix(in srgb, var(--cat-accent, var(--accent)) 72%, #f2efe9);
+}
+
+:root[data-theme="light"] .cat-card {
+  --cat-accent-ink: var(--cat-accent, var(--accent));
+}
+
+.cat-class {
   font-family: var(--mono);
   font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--accent);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cat-accent-ink, var(--accent));
 }
 
-.cat-tagline {
-  margin-top: 0.4rem;
-  font-size: 0.92rem;
-  color: var(--text-secondary);
-}
-
-.cat-traits {
-  list-style: none;
-  padding: 0;
-  margin-top: auto;
-  padding-top: 0.85rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.cat-traits li {
+.cat-meta {
+  margin-top: 0.25rem;
   font-family: var(--mono);
-  font-size: 0.69rem;
+  font-size: 0.7rem;
   color: var(--muted);
+}
+
+.cat-sheet-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 1.15rem 1.1rem;
+  gap: 1rem;
+}
+
+.cat-bio {
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+  line-height: 1.56;
+}
+
+.cat-stats {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1.1rem;
+}
+
+.cat-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+.cat-stat dt {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.cat-stat dd {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.cat-stat dd span {
+  font-weight: 400;
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+.stat-bar {
+  margin-top: 0.25rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.stat-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--cat-accent, var(--accent));
+}
+
+.cat-abilities {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.85rem 1.15rem 1rem;
+  border-top: 1px solid var(--line);
   background: var(--bg-subtle);
-  border: 1px solid var(--line);
-  padding: 0.14rem 0.45rem;
-  border-radius: 0.25rem;
+}
+
+.cat-abilities > div {
+  display: grid;
+  grid-template-columns: 4.9rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.cat-abilities dt {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.cat-abilities dd {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.cat-abilities dd strong {
+  color: var(--text);
+  font-weight: 600;
 }
 
 /* Photography Grid */

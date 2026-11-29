@@ -168,34 +168,78 @@ const CATS = [
   {
     id: 'enyo',
     name: 'Enyo',
-    tagline: 'Sharp, tactical, dormant-until-triggered.',
+    alias: null,
+    role: 'Treat Bard',
+    tier: 'Elder',
+    alignment: 'Chaotic Hungry',
+    bio: 'Certified greedball who lives for food, treats, and maximum human proximity. Never far from arm’s reach and always ready to negotiate a snack.',
     photo: 'assets/img/enyo.jpg',
     accent: '#9e3a12',
-    traits: ['Laser focus', 'Sudden zoomies', 'Window patrol'],
+    stats: [
+      { label: 'Appetite', value: 10 },
+      { label: 'Velcro', value: 10 },
+      { label: 'Vocals', value: 9 },
+      { label: 'Patience', value: 3 },
+    ],
+    signature: { name: 'Meow on Demand', desc: 'Instant vocal cue on request, usually aimed at the treat jar.' },
+    passive: { name: 'Human Magnet', desc: 'Always stationed within arm’s reach of the nearest person.' },
   },
   {
     id: 'margalo',
     name: 'Margalo',
-    tagline: 'Steady, calm, always on schedule.',
+    alias: null,
+    role: 'Streetcat Sage',
+    tier: 'Elder',
+    alignment: 'Cautious Good',
+    bio: 'The lightest, sweetest old lady of the house. Former streetcat with an anxious streak—might throw a warning hiss at the newer roommates before gracefully backing down, then melt for belly rubs.',
     photo: null,
     accent: '#2e6f5e',
-    traits: ['Calm anchor', 'Sunbeam specialist', 'Always on schedule'],
+    stats: [
+      { label: 'Sweetness', value: 10 },
+      { label: 'Belly Rubs', value: 10 },
+      { label: 'Caution', value: 9 },
+      { label: 'Bravado', value: 4 },
+    ],
+    signature: { name: 'Full-Belly Truce', desc: 'Lets you pet her belly and everywhere else—zero trap.' },
+    passive: { name: 'Streetcat Sense', desc: 'Startles easily; prefers peace over prolonged turf wars.' },
   },
   {
     id: 'simba',
     name: 'Simba',
-    tagline: 'Bold, fearless, first to the bowl.',
+    alias: 'Simbastian · Simbayashi',
+    role: 'Canopy Rascal',
+    tier: 'Younger Sibling',
+    alignment: 'Chaotic Playful',
+    bio: 'Resident rascal who rules the top of the cat tree. Loves roughhousing with fellow younger sibling Clio—and once you start petting him, you are not allowed to stop.',
     photo: null,
     accent: '#b6721f',
-    traits: ['Main-character energy', 'Fearless explorer', 'First to the bowl'],
+    stats: [
+      { label: 'High Ground', value: 10 },
+      { label: 'Pet Greed', value: 10 },
+      { label: 'Mischief', value: 9 },
+      { label: 'Play Drive', value: 9 },
+    ],
+    signature: { name: 'Do Not Stop', desc: 'Delivers a firm reminder bite if your petting hand slows down.' },
+    passive: { name: 'Tree-Top Watch', desc: 'Spawns at the highest perch in the room; co-op duo with Clio.' },
   },
   {
     id: 'clio',
     name: 'Clio',
-    tagline: 'Thoughtful, quiet-observer vibes.',
+    alias: 'Part Norwegian Forest Cat',
+    role: 'Forest Berserker',
+    tier: 'Younger Sibling',
+    alignment: 'Chaotic Loyal',
+    bio: 'A bundle of chaotic energy wrapped in Norwegian Forest Cat fluff. Spicy with strangers—scratching, biting, and hissing on sight—but fiercely loyal and cuddly at the right moment.',
     photo: null,
     accent: '#2b5478',
-    traits: ['Deep thinker', 'High-perch observer', 'Selective snuggles'],
+    stats: [
+      { label: 'Chaos', value: 10 },
+      { label: 'Stranger Spice', value: 10 },
+      { label: 'Fluff Armor', value: 9 },
+      { label: 'Loyalty', value: 9 },
+    ],
+    signature: { name: 'Spicy Greeting', desc: 'Hiss, scratch, and bite defense triggered by unvetted visitors.' },
+    passive: { name: 'Earned Cuddles', desc: 'Unlocks soft, loyal snuggles for her inner circle on her terms.' },
   },
 ];
 
@@ -474,24 +518,62 @@ function renderCats() {
   if (!grid) return;
 
   grid.innerHTML = CATS.map((cat) => `
-    <article class="cat-card ${cat.photo ? 'has-photo' : ''}" style="--cat-accent: ${cat.accent}">
-      ${cat.photo ? `
-        <div class="cat-photo">
-          <img src="${cat.photo}" alt="${cat.name}" loading="lazy">
+    <article class="cat-card" style="--cat-accent: ${cat.accent}">
+      <header class="cat-sheet-head">
+        ${cat.photo ? `
+          <button class="cat-avatar" type="button" data-cat-photo="${cat.id}" aria-label="View portrait of ${cat.name}">
+            <img src="${cat.photo}" alt="${cat.name}" loading="lazy">
+          </button>
+        ` : `
+          <div class="cat-avatar is-monogram" aria-hidden="true">${cat.name.slice(0, 1)}</div>
+        `}
+        <div class="cat-identity">
+          <div class="cat-title-row">
+            <h3>${cat.name}</h3>
+            <span class="cat-class">${cat.role}</span>
+          </div>
+          <p class="cat-meta">${cat.tier} · ${cat.alignment}${cat.alias ? ` · ${cat.alias}` : ''}</p>
         </div>
-      ` : ''}
-      <div class="cat-info">
-        <div class="cat-head">
-          <h3>${cat.name}</h3>
-          ${cat.role ? `<span class="sleeve-tag">${cat.role}</span>` : ''}
-        </div>
-        <p class="cat-tagline">${cat.tagline}</p>
-        <ul class="cat-traits">
-          ${cat.traits.map((t) => `<li>${t}</li>`).join('')}
-        </ul>
+      </header>
+
+      <div class="cat-sheet-body">
+        <p class="cat-bio">${cat.bio}</p>
+
+        <dl class="cat-stats" aria-label="${cat.name} attributes">
+          ${cat.stats.map((s) => `
+            <div class="cat-stat">
+              <div class="cat-stat-row">
+                <dt>${s.label}</dt>
+                <dd>${s.value}<span>/10</span></dd>
+              </div>
+              <div class="stat-bar" aria-hidden="true">
+                <span style="width: ${s.value * 10}%"></span>
+              </div>
+            </div>
+          `).join('')}
+        </dl>
       </div>
+
+      <dl class="cat-abilities">
+        <div>
+          <dt>Signature</dt>
+          <dd><strong>${cat.signature.name}</strong> — ${cat.signature.desc}</dd>
+        </div>
+        <div>
+          <dt>Passive</dt>
+          <dd><strong>${cat.passive.name}</strong> — ${cat.passive.desc}</dd>
+        </div>
+      </dl>
     </article>
   `).join('');
+
+  grid.querySelectorAll('[data-cat-photo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = CATS.find((c) => c.id === btn.dataset.catPhoto);
+      if (!cat?.photo) return;
+      openLightbox([{ src: cat.photo, title: cat.name, meta: `${cat.role} · ${cat.alignment}` }], 0);
+    });
+  });
 }
 
 function renderGallery() {
