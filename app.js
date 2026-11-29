@@ -205,11 +205,11 @@ const CATS = [
 
 const GALLERY = [
   { src: 'assets/img/enyo.jpg', title: 'Enyo', meta: 'The Paws · Portrait' },
-  { src: 'assets/img/quincy.jpg', title: 'Quincy', meta: 'The Paws · Portrait' },
   { src: 'assets/img/course-1.jpg', title: 'Pita & Salatim at Galit', meta: 'Lincoln Park · Bites' },
   { src: 'assets/img/chandelier.jpg', title: 'Sawada Entryway Chandelier', meta: 'West Loop · Brews' },
   { src: 'assets/img/biblical-wine.jpg', title: 'Commandaria Dessert Wine', meta: 'Galit · Wine Pairing' },
   { src: 'assets/img/skateboard.jpg', title: 'Sawada Café Details', meta: 'West Loop · Brews' },
+  { src: 'assets/img/src-2.jpg', title: 'Manila Breakfast at Sun Rey Cafe', meta: 'Wicker Park · Bites' },
 ];
 
 let activeLightboxItems = GALLERY;
