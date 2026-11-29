@@ -168,7 +168,6 @@ const CATS = [
   {
     id: 'enyo',
     name: 'Enyo',
-    archetype: 'Options Sleeve',
     tagline: 'Sharp, tactical, dormant-until-triggered.',
     photo: 'assets/img/enyo.jpg',
     accent: '#9e3a12',
@@ -177,8 +176,7 @@ const CATS = [
   {
     id: 'margalo',
     name: 'Margalo',
-    archetype: 'Income Sleeve',
-    tagline: 'Steady, dividend-reliable energy.',
+    tagline: 'Steady, calm, always on schedule.',
     photo: null,
     accent: '#2e6f5e',
     traits: ['Calm anchor', 'Sunbeam specialist', 'Always on schedule'],
@@ -186,8 +184,7 @@ const CATS = [
   {
     id: 'simba',
     name: 'Simba',
-    archetype: 'Conviction Sleeve',
-    tagline: 'Bold, high-beta presence.',
+    tagline: 'Bold, fearless, first to the bowl.',
     photo: null,
     accent: '#b6721f',
     traits: ['Main-character energy', 'Fearless explorer', 'First to the bowl'],
@@ -195,11 +192,10 @@ const CATS = [
   {
     id: 'clio',
     name: 'Clio',
-    archetype: 'Macro Sleeve',
-    tagline: 'Thoughtful, directional, quiet-observer vibes.',
+    tagline: 'Thoughtful, quiet-observer vibes.',
     photo: null,
     accent: '#2b5478',
-    traits: ['Deep thinker', 'High-perch analyst', 'Selective snuggles'],
+    traits: ['Deep thinker', 'High-perch observer', 'Selective snuggles'],
   },
 ];
 
@@ -487,7 +483,7 @@ function renderCats() {
       <div class="cat-info">
         <div class="cat-head">
           <h3>${cat.name}</h3>
-          <span class="sleeve-tag">${cat.archetype}</span>
+          ${cat.role ? `<span class="sleeve-tag">${cat.role}</span>` : ''}
         </div>
         <p class="cat-tagline">${cat.tagline}</p>
         <ul class="cat-traits">
