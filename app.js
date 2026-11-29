@@ -303,6 +303,18 @@ function openLightbox(items, index) {
   if (!lightbox.open) lightbox.showModal();
 }
 
+function syncCounts() {
+  const counts = {
+    all: REVIEWS.length,
+    bites: REVIEWS.filter((r) => r.category === 'bites').length,
+    brews: REVIEWS.filter((r) => r.category === 'brews').length,
+  };
+  document.querySelectorAll('[data-count]').forEach((el) => {
+    const key = el.dataset.count;
+    if (key in counts) el.textContent = String(counts[key]).padStart(2, '0');
+  });
+}
+
 function renderReviews(filter = 'all', sort = 'score') {
   const grid = document.getElementById('review-grid');
   if (!grid) return;
@@ -315,15 +327,15 @@ function renderReviews(filter = 'all', sort = 'score') {
     const count = reviewPhotos(r).length;
     return `
       <article class="review-card" data-review-id="${r.id}">
-        <div class="review-media">
+        <button class="review-media" type="button" data-open-review="${r.id}" aria-label="Read review: ${r.title}">
           <img src="${r.cover}" alt="${r.title}" loading="lazy">
-        </div>
+        </button>
         <div class="review-body">
           <div class="review-meta-row">
             <p class="card-meta">${r.neighborhood} · ${r.dateLabel}</p>
             <p class="score-tag" aria-label="Score ${r.score.toFixed(1)} out of 5">${r.score.toFixed(1)} <span>/ 5</span></p>
           </div>
-          <h3>${r.title}</h3>
+          <h3><button class="review-title-btn" type="button" data-open-review="${r.id}">${r.title}</button></h3>
           <p class="review-excerpt">${r.excerpt}</p>
           <ul class="highlight-tags">
             ${r.highlights.map((h) => `<li>${h}</li>`).join('')}
@@ -510,12 +522,20 @@ function renderGallery() {
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initScrollChrome();
+  syncCounts();
 
   let currentFilter = 'all';
   let currentSort = 'score';
   renderReviews(currentFilter, currentSort);
   renderCats();
   renderGallery();
+
+  document.querySelectorAll('.masthead-strip [data-open-review]').forEach((btn) => {
+    btn.addEventListener('click', () => openReview(btn.dataset.openReview));
+  });
+  document.querySelectorAll('.masthead-strip [data-open-photo]').forEach((btn) => {
+    btn.addEventListener('click', () => openLightbox(GALLERY, Number(btn.dataset.openPhoto)));
+  });
 
   document.querySelectorAll('[data-filter]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -541,6 +561,20 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   document.getElementById('dialog-close')?.addEventListener('click', () => reviewDialog?.close());
+  document.getElementById('dialog-copy')?.addEventListener('click', async (e) => {
+    if (!activeReviewId) return;
+    const btn = e.currentTarget;
+    const url = `${location.origin}${location.pathname}#review/${activeReviewId}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = 'Copied';
+      btn.classList.add('is-copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy link';
+        btn.classList.remove('is-copied');
+      }, 1600);
+    } catch (_) {}
+  });
   document.getElementById('dialog-prev')?.addEventListener('click', () => {
     if (!activeReviewId) return;
     const idx = REVIEWS.findIndex((r) => r.id === activeReviewId);
@@ -569,9 +603,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (!lightbox?.open) return;
-    if (e.key === 'ArrowLeft') openLightbox(activeLightboxItems, activeLightboxIndex - 1);
-    if (e.key === 'ArrowRight') openLightbox(activeLightboxItems, activeLightboxIndex + 1);
+    if (lightbox?.open) {
+      if (e.key === 'ArrowLeft') openLightbox(activeLightboxItems, activeLightboxIndex - 1);
+      if (e.key === 'ArrowRight') openLightbox(activeLightboxItems, activeLightboxIndex + 1);
+      return;
+    }
+    if (reviewDialog?.open && activeReviewId) {
+      const idx = REVIEWS.findIndex((r) => r.id === activeReviewId);
+      if (e.key === 'ArrowLeft') openReview(REVIEWS[(idx - 1 + REVIEWS.length) % REVIEWS.length].id);
+      if (e.key === 'ArrowRight') openReview(REVIEWS[(idx + 1) % REVIEWS.length].id);
+    }
   });
 
   if (location.hash.startsWith('#review/')) {

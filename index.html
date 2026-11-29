@@ -4,9 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bites | brews | paws — Chicago Food, Coffee &amp; Four Cats</title>
-  <meta name="description" content="bites | brews | paws — Robert Jurgens’s Chicago food and coffee notes, photography, and life with four cats: Margalo, Simba, Clio, and Enyo.">
+  <meta name="description" content="bites | brews | paws — Robert Jurgens’s Chicago food and coffee field notes, photography, and life with four cats: Margalo, Simba, Clio, and Enyo.">
   <meta name="author" content="Robert Jurgens">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#f7f4ee">
+  <link rel="canonical" href="https://bitesbrewspaws.com/">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bitesbrewspaws.com/">
+  <meta property="og:site_name" content="bites | brews | paws">
+  <meta property="og:title" content="bites | brews | paws — Chicago Food, Coffee &amp; Four Cats">
+  <meta property="og:description" content="Chicago food and coffee field notes, photography, and four cats — by Robert Jurgens.">
+  <meta property="og:image" content="https://bitesbrewspaws.com/assets/img/course-1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="bites | brews | paws — Chicago Food, Coffee &amp; Four Cats">
+  <meta name="twitter:description" content="Chicago food and coffee field notes, photography, and four cats — by Robert Jurgens.">
+  <meta name="twitter:image" content="https://bitesbrewspaws.com/assets/img/course-1.jpg">
+
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,27 +105,33 @@
         </div>
 
         <div class="masthead-strip" aria-label="Featured photographs">
-          <figure class="strip-frame">
-            <img src="assets/img/course-1.jpg" alt="Fresh pita bread, masabacha hummus, labneh, sweet potato, ezme, and pickles at Galit in Lincoln Park">
-            <figcaption>
+          <button class="strip-frame" type="button" data-open-review="galit" aria-label="Read Galit review">
+            <span class="strip-media">
+              <img src="assets/img/course-1.jpg" alt="Fresh pita bread, masabacha hummus, labneh, sweet potato, ezme, and pickles at Galit in Lincoln Park">
+            </span>
+            <span class="strip-cap">
               <span class="cap-title">Galit (★)</span>
               <span class="cap-meta">Lincoln Park · Bites</span>
-            </figcaption>
-          </figure>
-          <figure class="strip-frame">
-            <img src="assets/img/mocha-cookie.jpg" alt="High Five Mocha and powdered-sugar chocolate cookie at Sawada Coffee">
-            <figcaption>
+            </span>
+          </button>
+          <button class="strip-frame" type="button" data-open-review="sawada-coffee" aria-label="Read Sawada Coffee review">
+            <span class="strip-media">
+              <img src="assets/img/mocha-cookie.jpg" alt="High Five Mocha and powdered-sugar chocolate cookie at Sawada Coffee">
+            </span>
+            <span class="strip-cap">
               <span class="cap-title">Sawada Coffee</span>
               <span class="cap-meta">West Loop · Brews</span>
-            </figcaption>
-          </figure>
-          <figure class="strip-frame">
-            <img src="assets/img/enyo.jpg" alt="Enyo the cat">
-            <figcaption>
+            </span>
+          </button>
+          <button class="strip-frame" type="button" data-open-photo="0" aria-label="View portrait of Enyo">
+            <span class="strip-media">
+              <img src="assets/img/enyo.jpg" alt="Enyo the cat">
+            </span>
+            <span class="strip-cap">
               <span class="cap-title">Enyo</span>
               <span class="cap-meta">The Paws · Portrait</span>
-            </figcaption>
-          </figure>
+            </span>
+          </button>
         </div>
       </div>
     </section>
@@ -135,15 +156,15 @@
           <div class="filter-tabs" role="group" aria-label="Filter reviews by category">
             <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">
               <span>All</span>
-              <span class="tab-count">04</span>
+              <span class="tab-count" data-count="all">04</span>
             </button>
             <button type="button" class="filter-tab" data-filter="bites" aria-pressed="false">
               <span>Bites</span>
-              <span class="tab-count">03</span>
+              <span class="tab-count" data-count="bites">03</span>
             </button>
             <button type="button" class="filter-tab" data-filter="brews" aria-pressed="false">
               <span>Brews</span>
-              <span class="tab-count">01</span>
+              <span class="tab-count" data-count="brews">01</span>
             </button>
           </div>
         </div>
@@ -233,6 +254,7 @@
       <div class="dialog-top">
         <p class="mono-label" id="dialog-crumb">Field Note</p>
         <div class="dialog-top-actions">
+          <button class="lightbox-nav" type="button" id="dialog-copy" aria-label="Copy link to this review">Copy link</button>
           <button class="lightbox-nav" type="button" id="dialog-prev" aria-label="Previous review">← Prev</button>
           <button class="lightbox-nav" type="button" id="dialog-next" aria-label="Next review">Next →</button>
           <button class="dialog-close" type="button" id="dialog-close" aria-label="Close review">ESC</button>

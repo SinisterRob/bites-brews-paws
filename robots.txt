@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bitesbrewspaws.com/sitemap.xml
